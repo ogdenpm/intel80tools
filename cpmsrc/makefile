@@ -1,6 +1,6 @@
 ITOOLS ?=..
 SHELL= $(ITOOLS)/unix/ash.exe
-MAKE = $(ITOOLS)/make
+MAKE = $(subst \,/,$(ITOOLS)/make)
 
 DIRS = algolm basice lib_1.1 link_1.31 ml80 tex cpm_2.2
 
