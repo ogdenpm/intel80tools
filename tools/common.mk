@@ -13,8 +13,11 @@ export _ITOOLS=$(ITOOLS)
 PATH := $(ITOOLS);$(ITOOLS)/tools;$(ITOOLS)/unix;$(PATH)
 SHELL = ash.exe
 MAKE = $(ITOOLS)/make
-
 COMPARE ?= $(ITOOLS)/tools/omfcmp.exe
+
+# unix tools used via busybox
+UNIXTOOLS = ash.exe basename.exe cat.exe cmp.exe cp.exe date.exe\
+			echo.exe ls.exe mkdir.exe mv.exe rm.exe touch.exe tr.exe
 
 # default directories to . if not set
 SRC := $(call fixpath,$(SRC))
@@ -207,9 +210,12 @@ all:: .extract
 .extract: $(_masterfile) | $(OBJ) $(LST)
 	perl $(ITOOLS)/tools/unpack.pl
 	touch .extract
-else
-all::
 endif
+
+all:: $(addprefix $(ITOOLS)/unix/,$(UNIXTOOLS))
+
+$(addprefix $(ITOOLS)/unix/, $(UNIXTOOLS)):
+	busybox64u ln -Tf $(ITOOLS)/unix/busybox64u.exe $@
 
 # rules to make sure directories exist
 $(sort $(OBJ) $(LST)): ; mkdir $@
